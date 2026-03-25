@@ -1,0 +1,109 @@
+# Group 2 Classic Agents:
+
+## Player Character (`PlayerAgent`)
+
+### Design Decisions:
+
+The main player character got moved into WorldBase and is stored in the agent\_set with a unique pointer and with direct
+access by a pointer in that class. This player is going to store all the important features directly as an abstraction
+from the world class.
+
+This is opposed to putting the player character in the agent\_set and having it as a AgentBase\* which means it can't
+have all the special features that a PlayerAgent should be able to be owned and instead that would be owned by the world
+which is not ideal.
+
+### Important Details:
+
+In this we had to modify some functions (creating another AddAgent overload) and NOTE:
+
+You need to run
+
+```bash
+auto* player = GetPlayer();
+ExampleWorld::ConfigAgent(*player); 
+```
+
+if you want the configs of the world to apply to the player.
+
+
+## Inventory (`Inventory`):
+
+### Design Decisions:
+
+I changed things up slightly. So pay attention
+
+First as design decision, I could either store a list of items in each inventory slot to account for stack and the size of the list 
+is the amount of items in the slot OR just save (item, quantity) in each slot. I chose the latter for speed and cleanliness. Hence:
+
+1. There are two different types of items in the game: Unique items, non-unique items
+    1. Unique Items: Items that should only have a stack size of 1 and having the same name != same item
+   2. non-unique: Items where ID is essentially the name of the item or can be defined by a universal string across items
+   Ex. Rock → All rocks should stack. Id on creation doesn't matter
+2. Hotbar slots are numbered first (Assume Hotbar-size = 10, backpack=20): hotbar index = 0,...,9 and backpack (starting at **top left of backpack**)
+is 10,...,29
+2. Inventory Insertion and Deletion follow backpack first so priority order is 10,...,29,0,1,...,9
+3. you can modify the size of the backpack from what it is with the static constexpr variables but it will probably break some tests
+so let me know once we reach some decision and I can update it
+4. Adding **unique items can ONLY BE DONE 1 at a time**, putting AddItem(unique_item, 4) will hit an assert and stop. There is 1 ID defined 
+for the item you passed in the other duplicates don't have ids. 
+5. Passing in **non-unique items** can have ANY quantity and it will return the amount leftover (that wasn't added to the inventory) with 0 == everything was added
+6. Remove works similarly returning the amount underflowed (the amount remaining to be removed. The amount removed is quantity passed in - returned value)
+7. You can print the inventory to see how this all works. SwapSlots changes two slots in the inventory by index. 
+
+See test file for usages and examples on using it. 
+```bash
+Inventory inv;
+CHECK(inv.GetHandSlotIndex() == 0);
+CHECK(inv.GetHand() == nullptr);
+inv.AddItem(std::make_unique<MockTestItem>(0, "TestItem"), 3);
+inv.SwapSlots(0, 10);
+CHECK(inv.GetHandSlotIndex() == 0);
+CHECK(inv.GetHand()->GetName() == "TestItem");
+```
+
+
+
+
+## Example World
+
+### Explanation:
+
+Generic simple box that allows interactions with a NPC while being chased by an enemy. It just demonstrates that
+some of the groundwork is laid so NPC interactions and emeny combat can occur. 
+
+### Pressing Concerns:
+
+(what were some issues that need to be solved to bring this all to a bigger scale?)
+
+## Agent Creation
+
+### Design Decisions:
+
+Instead of making a ton of small classes designing each of the agents (which can still be done), we decided to make 
+it possible to just build them out of components in a Factory construction -- Go to the header and find your agent then 
+transfer to the cpp to modify and see everything. It has its pros and cons but is nice as of now
+
+### Use:
+Creation use hasn't changed much. Either
+```bash
+AddAgent<AgentName>("string name");
+AddAgent(std::make_unique<AgentName>(params));
+// Full Example:
+auto &farmer = AddAgent<FarmingAgent>("Farmer");
+auto &enemy = AddAgent(std::make_unique<Enemy>(GetNextAgentId(), "Enemy", *this));
+```
+
+
+
+## Types of Agents
+
+
+
+## General Overview / TLDR;
+
+
+
+
+
+
+
