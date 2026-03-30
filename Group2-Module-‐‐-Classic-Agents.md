@@ -96,14 +96,112 @@ auto &enemy = AddAgent(std::make_unique<Enemy>(GetNextAgentId(), "Enemy", *this)
 
 
 ## Types of Agents
+## Combat Stats (`CombatStats`)
+
+### Design Decisions:
+Combat numbers are kept separate from `AgentBase` HP so the world can tune attack/defense without modifying every agent type. This is currently a minimal struct used alongside the damage helper.
+
+### Important Details:
+- Fields: `attack` and `defense` (default values: `10.0` and `2.0`)
+- HP, max HP, `TakeDamage`, and death logic remain on `AgentBase`
+- `CombatStats` does **not** replace health-related functionality
+
+
+## Damage (`DamageCalculator`)
+
+### Design Decisions:
+Damage is implemented as a single static function so that all callers (world logic, tests, future UI) use a consistent formula.
+
+### Important Details:
+- `DamageCalculator::Calculate(attacker, defender)` returns:
+  ```
+  max(1.0, attacker.attack - defender.defense)
+  ```
+- In `DemoSimpleWorldG2`, combat stats are stored on the world:
+  - `mPlayerCombat`
+  - `mEnemyCombat`
+- These stats are passed into `Calculate` during combat resolution rather than being stored on `Enemy` or `PlayerAgent`
+
+
+## Example World (`DemoSimpleWorldG2`)
+
+### Explanation:
+A simple sandbox world that allows interaction with an NPC while being chased by an enemy. It demonstrates that the groundwork is in place for both NPC interactions and enemy combat.
+
+The concrete implementation is `DemoSimpleWorldG2` (there is no separate `ExampleWorld` class).
+
+### Pressing Concerns:
+- **Combat data location:**  
+  Attack/defense live on the world (`mPlayerCombat` / `mEnemyCombat`), not agents. Scaling per weapon or per enemy will require redesign.
+
+- **Interaction lumping:**  
+  A single interaction pass handles:
+  - Trading
+  - Player–enemy combat
+  - Special cases  
+  A larger system should separate phases (targeting, states, turn order).
+
+- **I/O limitations:**  
+  Uses text prompts and `std::cin`, which is fine for demos but unsuitable for real-time or networked systems.
+
+- **Enemy AI:**  
+  Currently uses one behavior tree (`CreateEnemyFollowPlayerTree`). Larger systems will require:
+  - Multiple trees
+  - Blackboard contracts
+  - More advanced AI layers
+
+- **Range / line-of-sight:**  
+  - `Enemy::GetAttackRange()` exists  
+  - `AgentFactory::IsInRange` exists  
+  - Demo currently uses adjacency-based melee rules
+
+
+// Full example:
+auto &farmer = AddAgent<FarmingAgent>("Farmer");
+auto &enemy = AddAgent(std::make_unique<Enemy>(GetNextAgentId(), "Enemy", *this));
+
+
+
+## NPCs (`FarmingAgent` / `MerchantAgent`)
+
+### Design Decisions:
+Friendly NPCs are implemented as agents with trading behavior.  
+`FarmingAgent` derives from `MerchantAgent`.
+
+Interactions are **not automatic**—the player must explicitly use an interact action within range.
+
+### Important Details:
+- **Interaction Range:**  
+  In `DemoSimpleWorldG2`, agents are interactable when Chebyshev distance ≤ 1  
+  (8-directional adjacency, same as combat range in the demo)
+
+- **Enemy Restrictions:**  
+  Enemies are explicitly prevented from trading with the farmer
+
+
+## Enemies (`Enemy`)
+
+### Design Decisions:
+`Enemy` derives from `AgentBase` and is controlled via a behavior tree.
+
+- `SelectAction` ticks the behavior tree
+- The chosen action is read from the blackboard (`selected_action`)
+- AI logic (chase, patrol, etc.) is defined in `AgentFactory`, not hardcoded in `Enemy`
+
+### Important Details:
+- **Follow-player demo:**  
+  `CreateEnemyFollowPlayerTree`:
+  - Moves one cardinal step toward the player
+  - Selects `interact` when adjacent (checked via `IsAdjacentForCombat`)
+
+- **Combat Flow:**  
+  - Interaction next to an enemy triggers combat
+  - Uses `DamageCalculator`
+  - Includes retaliation depending on the initiator
 
 
 
 ## General Overview / TLDR;
-
-
-
-
 
 
 
