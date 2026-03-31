@@ -93,7 +93,37 @@ auto &farmer = AddAgent<FarmingAgent>("Farmer");
 auto &enemy = AddAgent(std::make_unique<Enemy>(GetNextAgentId(), "Enemy", *this));
 ```
 
+Pathing (WorldPath / PathGenerator)
 
+Design Decisions:
+
+Pathing support is kept separate from the agent classes so movement logic can be reused across different agent types and world interactions without hardcoding path behavior into Enemy, PlayerAgent, or NPC classes.
+
+WorldPath acts as the main abstraction for storing and working with a path through the world, while PathGenerator is responsible for building those paths from world data. This separation keeps path representation and path construction as different responsibilities.
+
+Important Details:
+
+WorldPath is meant to represent a path cleanly and predictably so callers can inspect, follow, and validate movement routes without needing to know how the route was originally generated.
+
+PathGenerator is used to create valid paths based on the world layout and movement rules rather than having each agent build paths on its own.
+
+This allows movement-related code to stay more modular:
+Agents decide what they want to do
+PathGenerator determines how to get there
+WorldPath stores the result
+
+Keeping path logic outside of the agent classes also makes testing easier and avoids duplicating movement code across multiple agent types.
+
+Pressing Concerns:
+
+Pathing and movement rules may need to scale as the project grows.
+
+Things that may require future improvement include:
+
+Different movement rules for different agent types
+More advanced obstacle handling
+Path recalculation when the world changes dynamically
+Clearer integration between behavior-tree decisions and movement/path execution
 
 ## Types of Agents
 ## Combat Stats (`CombatStats`)
