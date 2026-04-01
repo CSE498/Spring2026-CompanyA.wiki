@@ -8,6 +8,15 @@ Responsibilities:
 -The AnalyticsManager class is responsible for storing and managing the logs used in the game
 -It currently stores multiple DataLogs used to track numerical data over a span of time and an ActionLog to track player specific Actions
 -The class currently stores a health, damage dealt, and enemies tracked logs for keeping track of numeric data, but can be switched based on what's most useful to the game
+-The class also stores an ActionLog for player specific actions.
+
+Functionality:
+-When an Analytics Manager object is created, it initializes with empty logs
+-The class provides functions for logging events when they occur in the game:
+-LogHealth, LogDamageDealt, LogEnemiesTracked, and LogAction
+Example:
+
+
 
 
 
