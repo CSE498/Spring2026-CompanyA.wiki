@@ -17,13 +17,13 @@ Where to put API documentation
   * Use doxygen to document functions.
 We will document our function as we would for CSE335 to understand what to expect from the functions. Ex:
 
-<pre>cpp 
+```cpp 
 /** 
  * (What the function does) 
  * @param (variable name) (what it stores) 
  * @return (what’s expected to return) 
  */ 
-</pre>
+```
 
 * Inline comments
   * Test Case documentation about the edge cases and how to use them
