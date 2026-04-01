@@ -12,7 +12,12 @@ Below are some implementations intended to give teams responsible for integratin
 
 [`source/Interfaces/WebUI/interface/WebInterface.cpp`](https://github.com/CSE498/Spring2026-CompanyA/blob/97def4d195985421590a1f0da88cfce0e2c9b9ac/source/Interfaces/WebUI/interface/WebInterface.cpp)
 
-https://github.com/CSE498/Spring2026-CompanyA/blob/97def4d195985421590a1f0da88cfce0e2c9b9ac/source/Interfaces/WebUI/interface/WebInterface.hpp#L19-L22
+```c++
+/// @class WebInterface
+/// @brief Web-based interface implementation for the game.
+/// @details This class provides a web UI using Emscripten, managing layouts, canvas, input, and rendering.
+class WebInterface : public InterfaceBase {
+```
 
 It inherits from our modified [`InterfaceBase.hpp`](https://github.com/CSE498/Spring2026-CompanyA/blob/97def4d195985421590a1f0da88cfce0e2c9b9ac/source/core/InterfaceBase.hpp) (to be introduced below). It assembles all components in the WebUI and uses our temporary implementation [`MockWorld.hpp`](https://github.com/CSE498/Spring2026-CompanyA/blob/97def4d195985421590a1f0da88cfce0e2c9b9ac/source/Interfaces/WebUI/interface/MockWorld.hpp) (also to be introduced below) to run an interface in the browser that presents an effect similar to the initial demo.
 
