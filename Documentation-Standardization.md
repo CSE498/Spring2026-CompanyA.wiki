@@ -9,6 +9,9 @@ Where to put docs (both user and developer)
   * README:
     * 3rd party folder directions & Additional STL/SDL libraries
 
+Where to put API documentation
+* They will be created and stored in the company GitHub wiki.
+
 **Coding style**
 * Source code:
   * Use doxygen to document functions.
