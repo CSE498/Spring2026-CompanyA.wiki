@@ -16,8 +16,13 @@ Functionality:
 -LogHealth, LogDamageDealt, LogEnemiesTracked, and LogAction
 Example:
 
+-The class also provides getter functions for each log so data can be shared with other module components. For example, the Statstracker class uses these functions to compute summary statistics, and the HeatMap uses the Actionlog to analyze player movement.
 
+-The class also provides a reset function to clear all stored log data
 
+Other Notes:
+-The class keep analytics stored centralized making it easier to know where the data should be sent
+-The current DataLogs are flexible and can be replaced or added to based on the needs of the game 
 
 
 
