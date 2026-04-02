@@ -1,5 +1,5 @@
 
-**Documentation Handling**
+# Documentation Handling
 
 Where to put docs (both user and developer)
 * Folder Names (to create in docs folder):
@@ -12,7 +12,7 @@ Where to put docs (both user and developer)
 Where to put API documentation
 * They will be created and stored in the company GitHub wiki.
 
-**Coding style**
+# Coding style
 * Source code:
   * Use doxygen to document functions.
 We will document our function as we would for CSE335 to understand what to expect from the functions. Ex:
