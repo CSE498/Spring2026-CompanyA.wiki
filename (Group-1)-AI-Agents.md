@@ -55,6 +55,8 @@ A goal-oriented (GOAP-style) agent that plans actions like healing, collecting i
 ## Enemy Agents
 Agents represented as enemies. Their goal is to chase and eliminate the player agent as efficiently as possible
 
+**note -- health of an agent is a double. UI will truncate** 
+
 ### EnemyAgent
 This agent is a basic pursuit agent. For now, It only has the basic instructions the world provides: "up", "down", "left", and "right". The `Initialize()` just checks that those actions exist.  
 
