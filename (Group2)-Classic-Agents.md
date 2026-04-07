@@ -209,6 +209,84 @@ Interactions are **not automatic**—the player must explicitly use an interact 
   Enemies are explicitly prevented from trading with the farmer
 
 
+
+## Trading System (`TradingSystem`)
+
+### Design Decisions:
+
+Trading is implemented as a **separate system** rather than being embedded directly inside `MerchantAgent` or `Inventory`.
+
+This keeps responsibilities clearly separated:
+- `MerchantAgent` → defines what a merchant is and when interaction is allowed  
+- `Inventory` → handles item storage and stack logic  
+- `TradingSystem` → handles trade validation and execution (buy/sell, gold transfer, stock updates)
+
+This design allows trading logic to:
+- be reused across different NPC types  
+- remain consistent across all trading interactions  
+- evolve independently from inventory or agent implementations  
+
+### Important Details:
+
+- **Trade Directions:**
+  - **Buy:** Player purchases from merchant  
+  - **Sell:** Player sells items to merchant  
+
+- **Trade Trigger:**
+  - Trading is triggered through the `INTERACT` action when the player is within interaction range of a merchant  
+  - The world determines the interaction target and routes execution to the `TradingSystem`  
+
+- **Merchant Inventory Model:**
+  - Merchants support:
+    - **Unlimited stock items** (infinite supply)
+    - **Limited stock items** (tracked quantity)
+  - If a player sells an item:
+    - If the merchant already sells it → increase stock  
+    - If not → create a new **limited offer**  
+
+- **Offer Representation:**
+  - Merchants internally represent items as trade offers containing:
+    - item identifier (string)
+    - price
+    - quantity (for limited stock)
+    - type (limited vs unlimited)
+
+- **Gold Handling:**
+  - Gold is stored directly on agents (`PlayerAgent`, `MerchantAgent`)
+  - Gold is **not part of `Inventory`**
+  - Trades:
+    - validate available gold
+    - transfer gold between agents
+
+- **Inventory Integration:**
+  - Uses `Inventory::AddItem` and `RemoveItem`
+  - Supports:
+    - stackable (non-unique) items  
+    - unique items (must be quantity = 1)
+
+- **Execution Guarantees:**
+  - Trades are **atomic**:
+    - if validation fails, no inventory or gold changes occur
+
+- **Error Handling:**
+  - Trades may fail due to:
+    - insufficient gold
+    - insufficient merchant stock
+    - missing item
+    - inventory capacity issues
+
+
+### Example Usage:
+
+```cpp
+// Player buys item from merchant
+TradingSystem::Buy(player, merchant, "HealthPotion", 2);
+
+// Player sells item to merchant
+TradingSystem::Sell(player, merchant, "LootItem", 1);
+```
+
+
 ## Enemies (`Enemy`)
 
 ### Design Decisions:
