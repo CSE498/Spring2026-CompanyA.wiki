@@ -7,7 +7,9 @@ If it is a farming agent or another agent then **This has yet to be fully worked
 
 For the opposite direction (enemy damages player): This is decided within our decision tree where the action will resolve as "stand still and immediately call damage action against player". 
 
-This is our damage pipeline with both asking DamageCalculator::Calculate for the damage and calling through `AgentBase::TakeDamage()`
+This is our damage pipeline with both asking `DamageCalculator::Calculate` for the damage and calling through `AgentBase::TakeDamage()`
+
+
 
 
 ## Player Character (`PlayerAgent`)
