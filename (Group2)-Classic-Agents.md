@@ -1,5 +1,15 @@
 # Group 2 Classic Agents:
 
+## Important NEW Notes (4/20) for UI/Worlds groups to take note of 
+
+`WorldBase::Interaction()` is meant to be called when the player does an interaction like "left click" or "E" - interaction function which is overloaded on agents will be called and "something" will happen such as if it is an enemy then damage is immediately dealt to the enemy. 
+If it is a farming agent or another agent then **This has yet to be fully worked out since we are waiting for the UI groups to tell us what they need here to open menus or other screens** 
+
+For the opposite direction (enemy damages player): This is decided within our decision tree where the action will resolve as "stand still and immediately call damage action against player". 
+
+This is our damage pipeline with both asking DamageCalculator::Calculate for the damage and calling through `AgentBase::TakeDamage()`
+
+
 ## Player Character (`PlayerAgent`)
 
 ### Design Decisions:
