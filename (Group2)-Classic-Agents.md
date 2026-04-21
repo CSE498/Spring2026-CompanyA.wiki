@@ -1,6 +1,6 @@
 # Group 2 Classic Agents:
 
-## Important NEW Notes (4/20) for UI/Worlds groups to take note of 
+## Important NEW Notes (4/21) for UI/Worlds groups to take note of 
 
 `WorldBase::Interaction()` is meant to be called when the player does an interaction like "left click" or "E" - interaction function which is overloaded on agents will be called and "something" will happen such as if it is an enemy then damage is immediately dealt to the enemy. 
 If it is a farming agent or another agent then ... **This has yet to be fully worked out since we are waiting for the UI groups to tell us what they need here to open menus or other screens** 
