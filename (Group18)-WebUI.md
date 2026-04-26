@@ -2,7 +2,7 @@
 
 *Last updated: Apr 26, 2026*
 
-**Due to the need for rapid iterative development within limited time, we ultimately decided not to unify the APIs of the two GUI modules. Instead, each module interfaces directly with the World module, which in turn connects to the Agents. Our core integration logic is located at `/source/Interfaces/WebUI/interface/WebInterface.hpp`.**
+**Due to the need for rapid iterative development within limited time, we ultimately decided not to unify the APIs between the two GUI modules. Instead, each interface module directly adapt with the World module, which in turn connects to the Agents. Our core integration logic is located at `/source/Interfaces/WebUI/interface/WebInterface.hpp`.**
 
 ## WebUI Overall Structure
 
