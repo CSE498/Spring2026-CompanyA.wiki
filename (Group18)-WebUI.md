@@ -4,6 +4,8 @@
 
 **Due to the need for rapid iterative development within limited time, we ultimately decided not to unify the APIs between the two GUI modules. Instead, each interface module directly adapt with the World module, which in turn connects to the Agents. Our core integration logic is located at `/source/Interfaces/WebUI/interface/WebInterface.hpp`.**
 
+Please refer to `source/Interfaces/WebUI/README.md` for how to build the compiled artifacts.
+
 ## WebUI Overall Structure
 
 This section is intended to present the overall structural design of the module.
@@ -57,6 +59,10 @@ In our implementation, elements such as images and text are rendered either in t
 Therefore, you can quickly review WebCanvas, or [follow the instructions in the documentation to compile the standalone WebCanvasDemo](https://github.com/CSE498/Spring2026-CompanyA/blob/97def4d195985421590a1f0da88cfce0e2c9b9ac/docs/ClassSpecs/Interfaces/WebUI/WebCanvas.md#343-stand-alone-demo--test), to see how polygons, lines, images, and text can be drawn on the main game canvas. This should help you quickly understand the capability boundaries of the WebUI and facilitate the development of higher-level abstractions later on.
 
 </details>
+
+## WebUtils
+
+`/source/Interfaces/WebUI/WebUtils.hpp` is a newly added file intended to provide C++ code with convenient interfaces for accessing the browser’s DOM, console, and HTML element attributes.
 
 ## WebCanvasDemo
 
