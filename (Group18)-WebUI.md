@@ -60,6 +60,12 @@ Therefore, you can quickly review WebCanvas, or [follow the instructions in the 
 
 </details>
 
+## WebErrorManager
+
+[`/source/Interfaces/WebUI/WebErrorManager/WebErrorManager.hpp`](https://github.com/CSE498/Spring2026-CompanyA/blob/4d9e56f3336b55f23b1208311026f18cf2722633/source/Interfaces/WebUI/WebErrorManager/WebErrorManager.hpp) is intended to provide more unified management of error reporting in the browser, aiming to standardize the use of native browser console logs, alert dialogs, C++ exceptions, C++ assertions, and similar mechanisms. The header documentation in this file explains the details more thoroughly.
+
+That said, since the work is nearing completion, a full migration will not be proactively carried out unless there are existing error-handling approaches that clearly affect program behavior (such as spam-like repeated errors or error handling that terminates the program).
+
 ## WebUtils
 
 [`/source/Interfaces/WebUI/WebUtils.hpp`](https://github.com/CSE498/Spring2026-CompanyA/blob/598c58fc0a1d5edff0dc2e8925aa69664c3bc9fc/source/Interfaces/WebUI/WebUtils.hpp) is a newly added file intended to provide C++ code with convenient interfaces for accessing the browser’s DOM, console, and HTML element attributes.
