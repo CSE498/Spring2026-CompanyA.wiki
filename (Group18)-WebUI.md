@@ -62,12 +62,12 @@ Therefore, you can quickly review WebCanvas, or [follow the instructions in the 
 
 ## WebUtils
 
-`/source/Interfaces/WebUI/WebUtils.hpp` is a newly added file intended to provide C++ code with convenient interfaces for accessing the browser’s DOM, console, and HTML element attributes.
+[`/source/Interfaces/WebUI/WebUtils.hpp`](https://github.com/CSE498/Spring2026-CompanyA/blob/598c58fc0a1d5edff0dc2e8925aa69664c3bc9fc/source/Interfaces/WebUI/WebUtils.hpp) is a newly added file intended to provide C++ code with convenient interfaces for accessing the browser’s DOM, console, and HTML element attributes.
 
 ## WebCanvasDemo
 
-[`source/Interfaces/WebUI/WebCanvas/WebCanvasDemo.cpp`](https://github.com/CSE498/Spring2026-CompanyA/blob/97def4d195985421590a1f0da88cfce0e2c9b9ac/source/Interfaces/WebUI/WebCanvas/WebCanvasDemo.cpp)
+[`/source/Interfaces/WebUI/WebCanvas/WebCanvasDemo.cpp`](https://github.com/CSE498/Spring2026-CompanyA/blob/97def4d195985421590a1f0da88cfce0e2c9b9ac/source/Interfaces/WebUI/WebCanvas/WebCanvasDemo.cpp)
 
-[`source/Interfaces/WebUI/WebCanvas/WebCanvasDemo.html`](https://github.com/CSE498/Spring2026-CompanyA/blob/97def4d195985421590a1f0da88cfce0e2c9b9ac/source/Interfaces/WebUI/WebCanvas/WebCanvasDemo.html)
+[`/source/Interfaces/WebUI/WebCanvas/WebCanvasDemo.html`](https://github.com/CSE498/Spring2026-CompanyA/blob/97def4d195985421590a1f0da88cfce0e2c9b9ac/source/Interfaces/WebUI/WebCanvas/WebCanvasDemo.html)
 
 This demo is intended only to illustrate the drawing concepts and functional boundaries; it is not the direct logic for interfacing with external modules.
