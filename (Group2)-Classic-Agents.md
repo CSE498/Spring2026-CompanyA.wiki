@@ -299,6 +299,151 @@ TradingSystem::Buy(player, merchant, "HealthPotion", 2);
 TradingSystem::Sell(player, merchant, "LootItem", 1);
 ```
 
+## Farming Agent (`FarmingAgent`)
+
+### Design Decisions:
+
+`FarmingAgent` is a friendly NPC built on top of `MerchantAgent`.
+
+This means the farmer can still use the normal merchant/trading system, but it also has a simple work cycle where it periodically travels to an assigned building, interacts with it, restocks a limited trade offer, and then returns home.
+
+The farming behavior is intentionally kept mostly agent-side:
+- the farmer decides when it should work
+- the farmer chooses movement actions toward the building/home
+- the world is responsible for actually resolving the interaction when the farmer reaches the building
+
+This keeps the farmer reusable across worlds while still letting the owning world decide what “working at a building” actually means.
+
+### Important Details:
+
+- **Inheritance:**
+  - `FarmingAgent` derives from `MerchantAgent`
+  - It keeps all merchant/trading behavior from `MerchantAgent`
+  - It adds farming-specific state, movement, and restocking behavior
+
+- **Farmer States:**
+
+```cpp
+enum class FarmerState {
+    IdleAtHome,
+    GoingToWork,
+    Working,
+    ReturningHome
+};
+```
+- **Main Work Cycle:**
+  1. Farmer starts in `IdleAtHome`
+  2. After enough ticks pass, it switches to `GoingToWork`
+  3. It paths toward a walkable tile next to the assigned building
+  4. Once adjacent, it returns the `interact` action and switches to `Working`
+  5. The world should process that interaction and call `OnWorkedAtBuilding()`
+  6. The farmer restocks its configured item and switches to `ReturningHome`
+  7. Once back at its home position, it becomes idle again
+
+- **Required World Setup:**
+  The owning world should configure:
+  - assigned building
+  - home position
+  - work interval
+  - restock item name
+  - restock amount
+  - initial trade offers
+  - movement/interact action IDs
+
+Example setup:
+
+```cpp
+auto& farmer = AddAgent<FarmingAgent>("Farmer");
+
+farmer.SetAssignedBuilding(&farmBuilding);
+farmer.SetHomePosition(WorldPosition(1, 1));
+farmer.SetWorkInterval(8);
+farmer.SetRestockItemName("wheat");
+farmer.SetRestockAmount(2);
+
+farmer.AddAction("up", 1);
+farmer.AddAction("down", 2);
+farmer.AddAction("left", 3);
+farmer.AddAction("right", 4);
+farmer.AddAction("interact", 5);
+
+farmer.AddInitialOffer({"wheat", 3, 1, 1, TradeStockMode::Limited, 30});
+farmer.AddInitialOffer({"seeds", 2, 1, 1, TradeStockMode::Unlimited, 0});
+farmer.AddGold(100);
+```
+
+- **Assigned Building:**
+  - Stored as a `Building*`
+  - If no building is assigned, `SelectAction()` returns `0`
+  - The farmer does not walk onto the building tile
+  - Instead, it looks for a walkable tile directly adjacent to the building
+
+- **Movement / Pathing:**
+  - Uses `PathGenerator::FindShortestPath()` first
+  - Falls back to simple greedy movement if no usable path is found
+  - Movement actions are converted into action IDs using:
+    - `"up"`
+    - `"down"`
+    - `"left"`
+    - `"right"`
+
+- **Interaction With Building:**
+  When the farmer reaches the building, it returns:
+
+```cpp
+GetActionID("interact")
+```
+
+  The world should then decide how to process that interaction. For the farming behavior to complete, the world should call:
+
+```cpp
+farmer.OnWorkedAtBuilding();
+```
+
+- **Restocking Behavior:**
+  `OnWorkedAtBuilding()` restocks the configured limited offer.
+
+  The amount restocked is:
+
+```cpp
+restock amount + assigned building level
+```
+
+  For example, if:
+  - `mRestockAmount = 2`
+  - building level = `1`
+
+  then the farmer adds `3` stock to the configured limited offer.
+
+- **Limited vs Unlimited Offers:**
+  - Limited offers can be restocked
+  - Unlimited offers are not changed by restocking
+  - If the configured restock item does not exist, nothing happens
+
+- **Default Values:**
+  - Default state: `IdleAtHome`
+  - Default home position: `(0, 0)`
+  - Default work interval: `8`
+  - Default restock amount: `2`
+  - Default restock item: `"wheat"`
+  - Default trade greeting: `"Fresh crops and seeds today."`
+
+### Pressing Concerns:
+
+- **World-side interaction still matters:**  
+  The farmer can choose `interact`, but the world still needs to detect that the farmer is adjacent to its assigned building and call `OnWorkedAtBuilding()`.
+
+- **Building ownership:**  
+  The farmer stores a raw pointer to the assigned building. This assumes the building outlives the farmer or is safely managed by the world.
+
+- **Action name dependency:**  
+  The farmer expects movement actions and `"interact"` to be registered. If the world uses different action names, the farmer may return `0` or fail to move correctly.
+
+- **Restocking is simple right now:**  
+  The current implementation only restocks one configured item. More complex farming behavior, like producing multiple resources or reacting to different building types, would need to be added later.
+
+- **Building upgrades are not directly handled by the farmer:**  
+  The farmer currently uses the building level to scale restocking, but it does not upgrade the building itself.
 
 ## Enemies (`Enemy`)
 
